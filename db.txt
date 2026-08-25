@@ -1,0 +1,148 @@
+ProductCategory
+	Id
+	Alias
+	Name
+	ParentId
+	Seo
+	CreateDate
+	SortingOrder
+	Status
+	
+Product
+	Id
+	Name
+	Alias
+	Seo
+	CategotyId
+	CreateDate
+	Status
+	Image
+	Price
+	PromotionPrice
+	Quantity
+	Description
+	Content
+	HotFlg
+	NewFlg
+
+Bill
+	CustomeId
+	CustomeName
+	CustomeAddress
+	CustomePhone
+	CustomeEmail
+	Status
+	
+BillDetail
+	BillId
+	ProductId
+	Quantity
+	Price
+
+User
+UserRole
+Role
+
+Blog
+	Id
+	Name
+	Seo
+	Description
+	Content
+	Image
+	Status
+	SortingOrder
+
+Menu
+	Id
+	Name
+	Url
+	Css
+	ParentId
+	Status
+	
+Slide
+	Id
+	Name
+	Url
+	Image
+	Text
+	Sort
+	Status
+	
+AdvertisementPage
+	Id
+	Name
+
+AdvertisementPosition
+	Id
+	PageId
+	Name
+
+Advertisement
+	PositionId
+	Image
+	Url
+	Status
+	
+Brand
+	Id
+	Name
+	Image
+	Status
+
+Footer
+	Id
+	Content
+
+Language
+	Id
+	Name
+	Default
+
+ProductTag
+	ProductId
+	TagId
+
+BlogTag
+	BlogId
+	TagId
+
+Tag
+	Id
+	Name
+	Type
+	
+Page
+	Id
+	Name
+	Content
+
+Feedback
+	Name
+	Email
+	Phone
+	Content
+	CreateDate
+	Status
+	
+Contack
+	Id
+	Name
+	Address
+	Phone
+	Website
+	Email
+	Longtitude
+	Latitude
+
+SystemConfig
+	Id
+	Value1
+	Value2
+	Value3
+	Value4
+	Value5
+	
+Announcement
+AnnouncementUser
