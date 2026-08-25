@@ -17,4 +17,12 @@
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TbsCoreApp.Application\TbsCoreApp.Application.csproj" />
+    <ProjectReference Include="..\TbsCoreApp.Data.EF\TbsCoreApp.Data.EF.csproj" />
+    <ProjectReference Include="..\TbsCoreApp.Data\TbsCoreApp.Data.csproj" />
+    <ProjectReference Include="..\TbsCoreApp.Infrastructure\TbsCoreApp.Infrastructure.csproj" />
+    <ProjectReference Include="..\TbsCoreApp.Utilities\TbsCoreApp.Utilities.csproj" />
+  </ItemGroup>
+
 </Project>

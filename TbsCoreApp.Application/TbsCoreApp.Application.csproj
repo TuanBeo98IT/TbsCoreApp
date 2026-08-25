@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Interfaces\" />
+    <Folder Include="Implementation\" />
+    <Folder Include="AutoMapper\" />
+    <Folder Include="ViewModels\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TbsCoreApp.Data.EF\TbsCoreApp.Data.EF.csproj" />
+    <ProjectReference Include="..\TbsCoreApp.Data\TbsCoreApp.Data.csproj" />
+    <ProjectReference Include="..\TbsCoreApp.Utilities\TbsCoreApp.Utilities.csproj" />
+  </ItemGroup>
+
+</Project>
