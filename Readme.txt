@@ -1,0 +1,2 @@
+1. Cài đặt CodeMaid
+- CodeMaid là một extension (tiện ích mở rộng) miễn phí dành cho Visual Studio, chuyên dùng để dọn dẹp, sắp xếp và chuẩn hóa mã nguồn (C#, C++, VB.NET, JSON, XML, HTML, CSS...) một cách tự động.
