@@ -38,6 +38,8 @@ BillDetail
 	ProductId
 	Quantity
 	Price
+	ColorId
+	SizeId
 
 User
 UserRole
@@ -146,3 +148,16 @@ SystemConfig
 	
 Announcement
 AnnouncementUser
+
+Color
+Size
+
+ProductSize
+ProductColor
+ProductQuantity
+ProductImage
+
+Function
+WholePrice
+
+Permission

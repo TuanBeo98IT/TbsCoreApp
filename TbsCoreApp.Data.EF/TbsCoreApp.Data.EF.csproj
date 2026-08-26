@@ -11,6 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.30" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\TbsCoreApp.Data\TbsCoreApp.Data.csproj" />
     <ProjectReference Include="..\TbsCoreApp.Infrastructure\TbsCoreApp.Infrastructure.csproj" />
     <ProjectReference Include="..\TbsCoreApp.Utilities\TbsCoreApp.Utilities.csproj" />

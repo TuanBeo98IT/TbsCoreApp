@@ -1,9 +1,11 @@
-﻿using TbsCoreApp.Data.Enums;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using TbsCoreApp.Data.Enums;
 using TbsCoreApp.Data.Interfaces;
 using TbsCoreApp.Infrastructure.ShareKernel;
 
 namespace TbsCoreApp.Data.Entities
 {
+    [Table("ProductCategories")]
     public class ProductCategory : DomainEntity<int>, IHasSeoMetaData, ISwitchable, ISortable, IDateTracking
     {
         public ProductCategory()
