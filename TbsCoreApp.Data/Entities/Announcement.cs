@@ -27,7 +27,7 @@ namespace TbsCoreApp.Data.Entities
         public string Content { get; set; }
 
         [StringLength(450)]
-        public string UserId { get; set; }
+        public Guid UserId { get; set; }
 
         [ForeignKey("UserId")]
         public virtual AppUser AppUser { get; set; }
@@ -37,6 +37,5 @@ namespace TbsCoreApp.Data.Entities
         public Status Status { get; set; }
         public DateTime DateCreated { get; set; }
         public DateTime DateModified { get; set; }
-
     }
 }

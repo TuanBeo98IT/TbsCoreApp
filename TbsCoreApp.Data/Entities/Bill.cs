@@ -14,8 +14,10 @@ namespace TbsCoreApp.Data.Entities
     [Table("Bills")]
     public class Bill : DomainEntity<int>, ISwitchable, IDateTracking
     {
-        public Bill() { }
-        public Bill(string customerName, string customerAddress, string customerMobile, string customerMessage, BillStatus billStatus, PaymentMethod paymentMethod, Status status, int customerId)
+        public Bill()
+        { }
+
+        public Bill(string customerName, string customerAddress, string customerMobile, string customerMessage, BillStatus billStatus, PaymentMethod paymentMethod, Status status, Guid customerId)
         {
             CustomerName = customerName;
             CustomerAddress = customerAddress;
@@ -25,9 +27,9 @@ namespace TbsCoreApp.Data.Entities
             PaymentMethod = paymentMethod;
             Status = status;
             CustomerId = customerId;
-        }   
+        }
 
-        public Bill(int id, string customerName, string customerAddress, string customerMobile, string customerMessage, BillStatus billStatus, PaymentMethod paymentMethod, Status status, int customerId)
+        public Bill(int id, string customerName, string customerAddress, string customerMobile, string customerMessage, BillStatus billStatus, PaymentMethod paymentMethod, Status status, Guid customerId)
         {
             Id = id;
             CustomerName = customerName;
@@ -43,6 +45,7 @@ namespace TbsCoreApp.Data.Entities
         [Required]
         [StringLength(256)]
         public string CustomerName { get; set; }
+
         [Required]
         [StringLength(256)]
         public string CustomerAddress { get; set; }
@@ -57,7 +60,7 @@ namespace TbsCoreApp.Data.Entities
 
         public BillStatus BillStatus { get; set; }
         public PaymentMethod PaymentMethod { get; set; }
-        public int CustomerId { get; set; }
+        public Guid CustomerId { get; set; }
 
         [ForeignKey("CustomerId")]
         public virtual AppUser User { get; set; }
@@ -66,6 +69,7 @@ namespace TbsCoreApp.Data.Entities
 
         [DeniedValues(Status.Active)]
         public Status Status { get; set; } = Status.Active;
+
         public DateTime DateCreated { get; set; }
         public DateTime DateModified { get; set; }
     }

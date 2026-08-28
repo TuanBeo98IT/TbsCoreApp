@@ -11,12 +11,12 @@ namespace TbsCoreApp.Data.Entities
     [Table("BlogTags")]
     public class BlogTag
     {
-        [Key]
-        [Column(Order = 1)]
+        //[Key]
+        //[Column(Order = 1)]
         public int BlogId { get; set; }
 
-        [Key]
-        [Column(Order = 2)]
+        //[Key]
+        //[Column(Order = 2)]
         [StringLength(50)]
         public string TagId { get; set; }
 

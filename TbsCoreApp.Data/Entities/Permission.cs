@@ -8,8 +8,7 @@ namespace TbsCoreApp.Data.Entities
     public class Permission : DomainEntity<int>
     {
         [Required]
-        [StringLength(450)]
-        public string RoleId { get; set; }
+        public Guid RoleId { get; set; }
 
         [Required]
         [StringLength(128)]

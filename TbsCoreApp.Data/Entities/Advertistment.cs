@@ -21,7 +21,7 @@ namespace TbsCoreApp.Data.Entities
         [StringLength(250)]
         public string Url { get; set; }
 
-        [StringLength(250)]
+        [StringLength(20)]
         public string PositionId { get; set; }
 
         public DateTime DateCreate { get; set; }

@@ -1,0 +1,5 @@
+1. Tạo migration mới: "Add-Migration Initial"
+2. Cập nhật Database: "Database-Update"
+
+3. Trong SQL Server Management Studio (SSMS)
+	- Dùng để gán quyền sở hữu database cho tài khoản sa: "ALTER AUTHORIZATION ON DATABASE::TbsCoreApp TO sa;"
