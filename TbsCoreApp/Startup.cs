@@ -102,7 +102,7 @@ namespace TbsCoreApp
                 // Cấu hình route cho Area (Admin)
                 endpoints.MapControllerRoute(
                     name: "areaRoute",
-                    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+                    pattern: "{area:exists}/{controller=Login}/{action=Index}/{id?}");
 
                 // Cấu hình route mặc định (Default)
                 endpoints.MapControllerRoute(

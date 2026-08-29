@@ -32,6 +32,16 @@
     <!-- Notify Metro Style -->
     <link href="~/admin-side/lib/notify/styles/metro/notify-metro.min.css" rel="stylesheet" />
       
+    <!-- CSS tùy chỉnh cho nhãn báo lỗi -->
+    <style>
+        label.red, label.error {
+            color: #dc3545 !important; /* Màu đỏ */
+            font-size: 13px;
+            margin-top: 4px;
+            display: block;
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body>
 
@@ -51,7 +61,7 @@
                     <label class="form-label" for="txtUserName">Tên đăng nhập</label>
                     <div class="input-group">
                         <svg class="input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5" /><path d="M2 5l6 4 6-4" /></svg>
-                        <input type="text" id="txtUserName" class="form-control" placeholder="you@company.com" required>
+                        <input type="text" data-required="true" id="txtUserName" name="userName" class="form-control" placeholder="you@company.com" required>
                     </div>
                 </div>
 
@@ -59,7 +69,7 @@
                     <label class="form-label" for="txtPassword">Mật khẩu</label>
                     <div class="input-group">
                         <svg class="input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5 7V5a3 3 0 016 0v2" /></svg>
-                        <input type="password" id="txtPassword" class="form-control" placeholder="••••••••" required>
+                        <input type="password" data-required="true" id="txtPassword" name="password" class="form-control" placeholder="••••••••" required>
                     </div>
                 </div>
 
@@ -96,6 +106,12 @@
 
     <!-- 1. jQuery phải luôn nằm đầu tiên -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- 2. Nhúng jQuery Validation ngay sau jQuery -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    @* <script src="~/lib/jquery-validation/dist/additional-methods.min.js"></script> *@
+    @* <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script> *@
+    <script src="~/lib/jquery-validation/localization/messages_vi.js"></script>
 
     <script type="module" src="~/admin-side/src/main-v4.js"></script>
 
