@@ -3,9 +3,18 @@
   "defaultProvider": "unpkg",
   "libraries": [
     {
-      "provider": "unpkg",
       "library": "gentelella@4.1.1",
       "destination": "wwwroot/lib/gentelella/"
+    },
+    {
+      "provider": "cdnjs",
+      "library": "notify@0.4.2",
+      "destination": "wwwroot/admin-side/lib/notify/"
+    },
+    {
+      "provider": "cdnjs",
+      "library": "bootbox.js@4.4.0",
+      "destination": "wwwroot/admin-side/lib/bootbox/"
     }
   ]
 }

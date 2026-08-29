@@ -27,4 +27,8 @@
     <ProjectReference Include="..\TbsCoreApp.Utilities\TbsCoreApp.Utilities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\admin-side\lib\" />
+  </ItemGroup>
+
 </Project>

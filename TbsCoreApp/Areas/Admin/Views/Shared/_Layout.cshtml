@@ -9,6 +9,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <!-- Gentelella v4 Built CSS -->
     <link rel="stylesheet" href="~/admin-side/dist/assets/main-v4-pxjjcgau.css" />
+    
+    <!-- Notify Metro Style -->
+    <link href="~/admin-side/lib/notify/styles/metro/notify-metro.min.css" rel="stylesheet" />
+    
     <!-- Custom Layout Extension CSS -->
     <link rel="stylesheet" href="~/admin-side/css/custom-layout.css" />
 
@@ -298,7 +302,10 @@
         </div>
     </div>
 
-    <!-- Gentelella v4 JS Module -->
+    <!-- 1. jQuery phải luôn đặt đầu tiên vì các thư viện sau phụ thuộc vào nó -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- 2. Gentelella v4 JS Module -->
     <script type="module" src="~/admin-side/src/main-v4.js"></script>
 
     <!-- Custom Script cho Dropdown Multi-level & User Dropdown -->
@@ -343,7 +350,20 @@
             }
         });
     </script>
-    
+
+    <!-- 3. Thư viện Bootbox -->
+    <script src="~/admin-side/lib/bootbox/bootbox.min.js"></script>
+
+    <!-- 4. Thư viện NotifyJS (Chỉ giữ 1 file minified) -->
+    <script src="~/admin-side/lib/notify/notify.min.js"></script>
+
+    <!-- 5. Giao diện Metro cho NotifyJS -->
+    <script src="~/admin-side/lib/notify/styles/metro/notify-metro.min.js"></script>
+
+    <!-- 6. File hàm tiện ích tùy chỉnh tbs.js (Sử dụng $.notify) -->
+    <script src="~/app/shared/tbs.js"></script>
+
+    <!-- 7. Render Script từ các View con -->
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
