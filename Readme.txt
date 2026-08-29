@@ -13,6 +13,20 @@ II. Trong "1 - Presentation" =>> "TbsCoreApp" =>> "Dependencies" cài đặt th�
 			+ Tự động quét và đăng ký Profile: Chỉ cần chỉ định assembly chứa các lớp kế thừa Profile, thư viện sẽ tự động tìm và nạp toàn bộ cấu hình ánh xạ.
 			+ Cung cấp Service IMapper: Cung cấp interface IMapper cho container DI, cho phép bạn tiêm vào constructor ở bất kỳ đâu trong ứng dụng.
 			+ Hỗ trợ Dependency Injection trong Profile / Value Resolvers: Nếu các lớp ánh xạ tùy biến (IValueResolver, ITypeConverter) của bạn cần gọi thêm các dịch vụ khác (như DbContext, ILogger), thư viện này sẽ tự động giải quyết (resolve) các dependency đó thông qua DI container.
+	2. "Microsoft.Extensions.Logging"
+		- Mục đích: Cung cấp cơ chế ghi lại lịch sử hoạt động, lỗi (errors), cảnh báo (warnings), thông tin hệ thống (information) hoặc quá trình truy cập của người dùng trong ứng dụng ASP.NET Core.
+		- Chức năng: Tích hợp trực tiếp vào hệ thống Dependency Injection (DI) để inject giao diện ILogger<T> vào Controller/Service (như đoạn code ILogger<LoginController> bạn đã khai báo trong LoginController.cs). Thư viện này hỗ trợ ghi log ra Console, Debug window, EventLog hoặc đẩy log sang các thư viện bên thứ 3 (Serilog, NLog, Log4Net).
+	3. "Microsoft.Extensions.Logging.Abstractions"
+		- Mục đích: Cung cấp lớp giao diện dùng chung (như ILogger, ILogger<TCategoryName>, ILoggerFactory) cho ứng dụng và các thư viện class library mà không cần phụ thuộc vào cài đặt ghi log cụ thể.
+		- Chức năng:
+			+ Khai báo giao diện ILogger<T> để inject vào các Controller hoặc Service (như ILogger<LoginController> trong code ASP.NET Core).
+			+ Giúp tách rời phần code nghiệp vụ khỏi cơ chế ghi log thực tế, cho phép dễ dàng chuyển đổi hoặc tích hợp các công cụ ghi log khác (Serilog, NLog, Console, File) mà không cần sửa mã nguồn ứng dụng.
+	4. "Serilog.Extensions.Logging.File"
+		- Mục đích: Cung cấp giải pháp ghi log ra file cực kỳ gọn nhẹ, cấu hình nhanh chóng cho các ứng dụng .NET Core / ASP.NET Core mà không cần phải thiết lập Serilog phức tạp từ đầu.
+		- Chức năng:
+			+ Thêm phương thức .AddFile() vào ILoggerFactory hoặc ILoggingBuilder trong Startup.cs / Program.cs.
+			+ Tự động tạo tệp log theo ngày (Rolling file), tự động dọn dẹp các tệp log cũ theo cấu hình giới hạn dung lượng hoặc số lượng file.
+			+ Định dạng thông tin log rõ ràng theo ngày/giờ, cấp độ log (Information, Warning, Error), tên Category và thông điệp lỗi.
 
 III. Trong "2 - Application" =>> "TbsCoreApp.Application" =>> "Dependencies" cài đặt thêm
 	1. "AutoMapper"
