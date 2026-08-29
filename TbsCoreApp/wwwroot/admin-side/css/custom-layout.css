@@ -1,0 +1,178 @@
+﻿/* =========================================================
+   Sidebar Multi-Level Menu (Level 1, 2, 3)
+   ========================================================= */
+
+.menu-list, .sub-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Base Link Style */
+.menu-item > a,
+.sub-item > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.menu-link-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.arrow-icon {
+    font-size: 9px;
+    transition: transform 0.3s ease;
+    opacity: 0.7;
+}
+
+/* ---------------------------------------------------------
+   LEVEL 1
+   --------------------------------------------------------- */
+.menu-item > a {
+    padding: 12px 15px;
+    color: #E7E7E7;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+    .menu-item > a:hover {
+        background-color: var(--sidebar-hover, #35495E);
+        color: #FFFFFF;
+    }
+
+.menu-item.active > a {
+    background-color: var(--sidebar-hover, #35495E);
+    color: #FFFFFF;
+    border-right: 4px solid #1ABB9C;
+}
+
+/* ---------------------------------------------------------
+   LEVEL 2
+   --------------------------------------------------------- */
+.sub-menu {
+    background-color: #233446; /* Nền tối hơn Level 1 */
+    display: none;
+}
+
+    .sub-menu .sub-item > a {
+        padding: 9px 15px 9px 34px; /* Thụt lề Level 2 */
+        color: #B4BCC8;
+        font-size: 12px;
+        border-left: 3px solid transparent;
+    }
+
+        .sub-menu .sub-item > a:hover {
+            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+    .sub-menu .sub-item.active > a {
+        color: #1ABB9C;
+        font-weight: 600;
+        background-color: rgba(26, 187, 156, 0.08);
+        border-left: 3px solid #1ABB9C;
+    }
+
+    /* ---------------------------------------------------------
+   LEVEL 3
+   --------------------------------------------------------- */
+    .sub-menu .sub-menu {
+        background-color: #1B2936; /* Nền tối hơn Level 2 */
+    }
+
+        .sub-menu .sub-menu .sub-item > a {
+            padding: 8px 15px 8px 52px; /* Th thụt lề Level 3 sâu hơn */
+            color: #90A0B3;
+            font-size: 11.5px;
+        }
+
+            .sub-menu .sub-menu .sub-item > a:hover {
+                color: #1ABB9C;
+                background-color: rgba(0, 0, 0, 0.2);
+            }
+
+        .sub-menu .sub-menu .sub-item.active > a {
+            color: #1ABB9C;
+            font-weight: 600;
+        }
+
+    /* Icon Bullet cho Level 2 & Level 3 */
+    .sub-menu .sub-item > a .sub-bullet {
+        font-size: 6px;
+        opacity: 0.6;
+        transition: transform 0.2s ease;
+    }
+
+    .sub-menu .sub-item > a:hover .sub-bullet {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+
+/* ---------------------------------------------------------
+   OPEN STATES & ARROW ROTATION
+   --------------------------------------------------------- */
+.menu-item.open > .sub-menu,
+.sub-item.open > .sub-menu {
+    display: block;
+}
+
+.menu-item.open > a > .arrow-icon,
+.sub-item.open > a > .arrow-icon {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   User Profile Dropdown Header
+   ========================================================= */
+.user-menu {
+    position: relative;
+}
+
+.user-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    width: 190px;
+    background-color: #FFFFFF;
+    border: 1px solid #D9DEE4;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    display: none;
+    z-index: 1000;
+    list-style: none;
+    padding: 6px 0;
+}
+
+    .user-dropdown-menu.show {
+        display: block;
+    }
+
+    .user-dropdown-menu li a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 16px;
+        color: #515356;
+        text-decoration: none;
+        font-size: 12px;
+        transition: background 0.2s, color 0.2s;
+    }
+
+        .user-dropdown-menu li a:hover {
+            background-color: #F2F5F8;
+            color: #1ABB9C;
+        }
+
+    .user-dropdown-menu .divider {
+        height: 1px;
+        background-color: #E6E9ED;
+        margin: 6px 0;
+    }
