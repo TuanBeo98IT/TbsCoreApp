@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TbsCoreApp.Extensions;
 
 namespace TbsCoreApp.Areas.Admin.Controllers
 {
@@ -7,6 +8,7 @@ namespace TbsCoreApp.Areas.Admin.Controllers
     {
         public IActionResult Index()
         {
+            var email = User.GetSpecificClaim("Email");
             return View();
         }
     }

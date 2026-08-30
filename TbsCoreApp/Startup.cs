@@ -14,6 +14,7 @@ using TbsCoreApp.Data.EF;
 using TbsCoreApp.Data.EF.Repositories;
 using TbsCoreApp.Data.Entities;
 using TbsCoreApp.Data.IRepositories;
+using TbsCoreApp.Helpers;
 
 namespace TbsCoreApp
 {
@@ -65,6 +66,8 @@ namespace TbsCoreApp
 
             //services.AddTransient<IEmailSender, EmailSender>();
             services.AddTransient<DbInitializer>();
+
+            services.AddScoped<IUserClaimsPrincipalFactory<AppUser>, CustomClaimsPrincipalFactory>();
 
             services.AddTransient<IProductCategoryRepository, ProductCategoryRepository>();
             services.AddTransient<IProductCategoryService, ProductCategoryService>();

@@ -7,7 +7,7 @@
         $('#frmLogin').validate({
             errorClass: 'red',
             ignore: [],
-            lang: 'vi',
+            lang: 'en',
             rules: {
                 userName: {
                     required: true
@@ -42,7 +42,7 @@
                     window.location.href = "/Admin/Home/Index";
                 }
                 else {
-                    tbs.notify('Tên đăng nhập hoặc mật khẩu không đúng', 'Error');
+                    tbs.notify('Incorrect username or password', 'Error');
                 }
             }
         })

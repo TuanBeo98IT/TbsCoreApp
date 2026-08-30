@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using TbsCoreApp.Extensions;
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -172,7 +173,7 @@
                 <img src="https://i.pravatar.cc/100?img=12" alt="User Avatar" class="user-avatar" />
                 <div class="user-info">
                     <span class="welcome">Welcome,</span>
-                    <span class="name">John Doe</span>
+                    <span class="name">@User.GetSpecificClaim("FullName")</span>
                 </div>
             </div>
 
@@ -279,8 +280,9 @@
 
                     <!-- User Dropdown Target -->
                     <div class="user-dropdown" id="userDropdownToggle">
-                        <img src="https://i.pravatar.cc/100?img=12" alt="Avatar" />
-                        <span>John Doe</span>
+                        @* <img src="https://i.pravatar.cc/100?img=12" alt="Avatar" /> *@
+                        <img src="@User.GetSpecificClaim("Avatar") alt="Avatar" />
+                        <span>@User.GetSpecificClaim("FullName")</span>
                         <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i>
                     </div>
 
