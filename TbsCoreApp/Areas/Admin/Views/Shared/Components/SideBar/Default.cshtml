@@ -1,0 +1,152 @@
+﻿@model List<FunctionViewModel>
+
+<div class="menu-section">
+    <div class="menu-title">GENERAL</div>
+    <ul class="menu-list">
+        @foreach (var item in Model.Where(x => string.IsNullOrEmpty(x.ParentId)).OrderBy(x => x.SortOrder))
+        {
+            var hasChild = Model.Any(x => x.ParentId == item.Id);
+
+            // Tự động kiểm tra và xử lý tiền tố Font Awesome
+            var iconClass = string.IsNullOrEmpty(item.IconCss)
+            ? "fa-solid fa-folder"
+            : (item.IconCss.Contains("fa-") && !item.IconCss.Contains(" ") ? $"fa-solid {item.IconCss}" : item.IconCss);
+
+            <li class="menu-item @(hasChild ? "has-sub" : "")">
+                <a href="@(hasChild ? "javascript:void(0);" : item.URL)">
+                    <span class="menu-link-content">
+                        <i class="@iconClass"></i> @item.Name
+                    </span>
+                    @if (hasChild)
+                    {
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    }
+                </a>
+
+                @if (hasChild)
+                {
+                    <ul class="sub-menu">
+                        @foreach (var jitem in Model.Where(x => x.ParentId == item.Id).OrderBy(x => x.SortOrder))
+                        {
+                            var hasSubChild = Model.Any(x => x.ParentId == jitem.Id);
+                            <li class="sub-item @(hasSubChild ? "has-sub" : "")">
+                                <a href="@(hasSubChild ? "javascript:void(0);" : jitem.URL)">
+                                    @if (hasSubChild)
+                                    {
+                                        <span class="menu-link-content">@jitem.Name</span>
+                                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        @jitem.Name
+                                    }
+                                </a>
+
+                                @if (hasSubChild)
+                                {
+                                    <ul class="sub-menu">
+                                        @foreach (var kitem in Model.Where(x => x.ParentId == jitem.Id).OrderBy(x => x.SortOrder))
+                                        {
+                                            <li class="sub-item">
+                                                <a href="@kitem.URL">@kitem.Name</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+    </ul>
+</div>
+@* <div class="menu-section">
+    <div class="menu-title">GENERAL</div>
+    <ul class="menu-list">
+        <!-- Menu Level 1 (Dropdown) -->
+        <li class="menu-item has-sub open active">
+            <a>
+                <span class="menu-link-content">
+                    <i class="fa-solid fa-house"></i> Home
+                </span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </a>
+            <ul class="sub-menu">
+                <li class="sub-item active"><a href="#">Dashboard 1</a></li>
+                <li class="sub-item"><a href="#">Dashboard 2</a></li>
+            </ul>
+        </li>
+
+        <!-- Menu Level 1 với Submenu Level 2 & Level 3 -->
+        <li class="menu-item has-sub">
+            <a>
+                <span class="menu-link-content">
+                    <i class="fa-solid fa-pen-to-square"></i> Forms
+                </span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </a>
+            <ul class="sub-menu">
+                <li class="sub-item"><a href="#">General Form</a></li>
+                <!-- Level 2 có con (Level 3) -->
+                <li class="sub-item has-sub">
+                    <a>
+                        <span class="menu-link-content">Advanced Components</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </a>
+                    <ul class="sub-menu">
+                        <li class="sub-item"><a href="#">Option 1.1</a></li>
+                        <li class="sub-item"><a href="#">Option 1.2</a></li>
+                    </ul>
+                </li>
+                <li class="sub-item"><a href="#">Form Validation</a></li>
+            </ul>
+        </li>
+
+        <!-- Menu Level 1 khác -->
+        <li class="menu-item has-sub">
+            <a>
+                <span class="menu-link-content">
+                    <i class="fa-solid fa-desktop"></i> UI Elements
+                </span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </a>
+            <ul class="sub-menu">
+                <li class="sub-item"><a href="#">General Elements</a></li>
+                <li class="sub-item"><a href="#">Media Gallery</a></li>
+                <li class="sub-item"><a href="#">Typography</a></li>
+            </ul>
+        </li>
+
+        <li class="menu-item has-sub">
+            <a>
+                <span class="menu-link-content">
+                    <i class="fa-solid fa-table"></i> Tables
+                </span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </a>
+            <ul class="sub-menu">
+                <li class="sub-item"><a href="#">Tables Basic</a></li>
+                <li class="sub-item"><a href="#">Table Dynamic</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="menu-section">
+    <div class="menu-title">LIVE ON</div>
+    <ul class="menu-list">
+        <li class="menu-item has-sub">
+            <a>
+                <span class="menu-link-content">
+                    <i class="fa-solid fa-bug"></i> Additional Pages
+                </span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </a>
+            <ul class="sub-menu">
+                <li class="sub-item"><a href="#">E-commerce</a></li>
+                <li class="sub-item"><a href="#">Projects</a></li>
+            </ul>
+        </li>
+    </ul>
+</div> *@

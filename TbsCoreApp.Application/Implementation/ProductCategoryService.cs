@@ -13,17 +13,19 @@ namespace TbsCoreApp.Application.Implementation
     {
         private IProductCategoryRepository _productCategoryRepository;
         private IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
         public ProductCategoryService(IProductCategoryRepository productCategoryRepository,
-            IUnitOfWork unitOfWork)
+            IUnitOfWork unitOfWork, IMapper mapper)
         {
             _productCategoryRepository = productCategoryRepository;
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public ProductCategoryViewModel Add(ProductCategoryViewModel productCategoryVm)
         {
-            var productCategory = Mapper.Map<ProductCategoryViewModel, ProductCategory>(productCategoryVm);
+            var productCategory = _mapper.Map<ProductCategoryViewModel, ProductCategory>(productCategoryVm);
             _productCategoryRepository.Add(productCategory);
             return productCategoryVm;
         }
@@ -36,29 +38,29 @@ namespace TbsCoreApp.Application.Implementation
         public List<ProductCategoryViewModel> GetAll()
         {
             return _productCategoryRepository.FindAll().OrderBy(x => x.ParentId)
-                .ProjectTo<ProductCategoryViewModel>().ToList();
+                .ProjectTo<ProductCategoryViewModel>(_mapper.ConfigurationProvider).ToList();
         }
 
         public List<ProductCategoryViewModel> GetAll(string keyword)
         {
             if (!string.IsNullOrEmpty(keyword))
             {
-                return _productCategoryRepository.FindAll(x => x.Name.Contains(keyword) || x.Description.Contains(keyword)).OrderBy(x => x.ParentId).ProjectTo<ProductCategoryViewModel>().ToList();
+                return _productCategoryRepository.FindAll(x => x.Name.Contains(keyword) || x.Description.Contains(keyword)).OrderBy(x => x.ParentId).ProjectTo<ProductCategoryViewModel>(_mapper.ConfigurationProvider).ToList();
             }
             else
             {
-                return _productCategoryRepository.FindAll().OrderBy(x => x.ParentId).ProjectTo<ProductCategoryViewModel>().ToList();
+                return _productCategoryRepository.FindAll().OrderBy(x => x.ParentId).ProjectTo<ProductCategoryViewModel>(_mapper.ConfigurationProvider).ToList();
             }
         }
 
         public List<ProductCategoryViewModel> GetAllByParentId(int parentId)
         {
-            return _productCategoryRepository.FindAll(x => x.Status == Status.Active && x.ParentId == parentId).ProjectTo<ProductCategoryViewModel>().ToList();
+            return _productCategoryRepository.FindAll(x => x.Status == Status.Active && x.ParentId == parentId).ProjectTo<ProductCategoryViewModel>(_mapper.ConfigurationProvider).ToList();
         }
 
         public ProductCategoryViewModel GetById(int id)
         {
-            return Mapper.Map<ProductCategory, ProductCategoryViewModel>(_productCategoryRepository.FindById(id));
+            return _mapper.Map<ProductCategory, ProductCategoryViewModel>(_productCategoryRepository.FindById(id));
         }
 
         public List<ProductCategoryViewModel> GetHomeCategories(int top)
@@ -66,7 +68,7 @@ namespace TbsCoreApp.Application.Implementation
             var query = _productCategoryRepository
                 .FindAll(x => x.HomeFlag == true, c => c.Products)
                 .OrderBy(x => x.HomeOrder)
-                .Take(top).ProjectTo<ProductCategoryViewModel>();
+                .Take(top).ProjectTo<ProductCategoryViewModel>(_mapper.ConfigurationProvider);
 
             var categories = query.ToList();
             foreach (var category in categories)

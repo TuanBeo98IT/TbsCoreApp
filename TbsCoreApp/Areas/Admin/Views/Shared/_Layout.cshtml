@@ -1,4 +1,5 @@
 ﻿@using TbsCoreApp.Extensions;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,10 +11,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <!-- Gentelella v4 Built CSS -->
     <link rel="stylesheet" href="~/admin-side/dist/assets/main-v4-pxjjcgau.css" />
-    
+
     <!-- Notify Metro Style -->
     <link href="~/admin-side/lib/notify/styles/metro/notify-metro.min.css" rel="stylesheet" />
-    
+
     <!-- Custom Layout Extension CSS -->
     <link rel="stylesheet" href="~/admin-side/css/custom-layout.css" />
 
@@ -131,6 +132,7 @@
         }
 
         .user-menu {
+            position: relative;
             display: flex;
             align-items: center;
             gap: 15px;
@@ -150,6 +152,51 @@
                 width: 28px;
                 height: 28px;
                 border-radius: 50%;
+            }
+
+        /* CSS Dropdown Menu */
+        .user-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 10px;
+            background: #fff;
+            border: 1px solid #D9DEE4;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            list-style: none;
+            min-width: 160px;
+            display: none;
+            z-index: 1000;
+            padding: 0;
+        }
+
+            .user-dropdown-menu.show {
+                display: block;
+            }
+
+            .user-dropdown-menu li a,
+            .user-dropdown-menu li button {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 15px;
+                color: #515356;
+                text-decoration: none;
+                font-size: 13px;
+                width: 100%;
+            }
+
+                .user-dropdown-menu li a:hover,
+                .user-dropdown-menu li button:hover {
+                    background-color: #F2F5F8;
+                    color: #2A3F54;
+                }
+
+            .user-dropdown-menu .divider {
+                height: 1px;
+                background-color: #E6E9ED;
+                margin: 4px 0;
             }
 
         .page-content {
@@ -177,95 +224,8 @@
                 </div>
             </div>
 
-            <div class="menu-section">
-                <div class="menu-title">GENERAL</div>
-                <ul class="menu-list">
-                    <!-- Menu Level 1 (Dropdown) -->
-                    <li class="menu-item has-sub open active">
-                        <a>
-                            <span class="menu-link-content">
-                                <i class="fa-solid fa-house"></i> Home
-                            </span>
-                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="sub-item active"><a href="#">Dashboard 1</a></li>
-                            <li class="sub-item"><a href="#">Dashboard 2</a></li>
-                        </ul>
-                    </li>
-
-                    <!-- Menu Level 1 với Submenu Level 2 & Level 3 -->
-                    <li class="menu-item has-sub">
-                        <a>
-                            <span class="menu-link-content">
-                                <i class="fa-solid fa-pen-to-square"></i> Forms
-                            </span>
-                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="sub-item"><a href="#">General Form</a></li>
-                            <!-- Level 2 có con (Level 3) -->
-                            <li class="sub-item has-sub">
-                                <a>
-                                    <span class="menu-link-content">Advanced Components</span>
-                                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                                </a>
-                                <ul class="sub-menu">
-                                    <li class="sub-item"><a href="#">Option 1.1</a></li>
-                                    <li class="sub-item"><a href="#">Option 1.2</a></li>
-                                </ul>
-                            </li>
-                            <li class="sub-item"><a href="#">Form Validation</a></li>
-                        </ul>
-                    </li>
-
-                    <!-- Menu Level 1 khác -->
-                    <li class="menu-item has-sub">
-                        <a>
-                            <span class="menu-link-content">
-                                <i class="fa-solid fa-desktop"></i> UI Elements
-                            </span>
-                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="sub-item"><a href="#">General Elements</a></li>
-                            <li class="sub-item"><a href="#">Media Gallery</a></li>
-                            <li class="sub-item"><a href="#">Typography</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="menu-item has-sub">
-                        <a>
-                            <span class="menu-link-content">
-                                <i class="fa-solid fa-table"></i> Tables
-                            </span>
-                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="sub-item"><a href="#">Tables Basic</a></li>
-                            <li class="sub-item"><a href="#">Table Dynamic</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="menu-section">
-                <div class="menu-title">LIVE ON</div>
-                <ul class="menu-list">
-                    <li class="menu-item has-sub">
-                        <a>
-                            <span class="menu-link-content">
-                                <i class="fa-solid fa-bug"></i> Additional Pages
-                            </span>
-                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="sub-item"><a href="#">E-commerce</a></li>
-                            <li class="sub-item"><a href="#">Projects</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+            <!-- Gọi SideBar ViewComponent -->
+            @await Component.InvokeAsync("SideBar")
         </aside>
 
         <!-- Main Area -->
@@ -275,26 +235,7 @@
                 <div class="nav-toggle">
                     <i class="fa-solid fa-bars"></i>
                 </div>
-                <div class="user-menu">
-                    <i class="fa-regular fa-envelope" style="font-size: 16px; color: #515356; cursor: pointer;"></i>
-
-                    <!-- User Dropdown Target -->
-                    <div class="user-dropdown" id="userDropdownToggle">
-                        @* <img src="https://i.pravatar.cc/100?img=12" alt="Avatar" /> *@
-                        <img src="@User.GetSpecificClaim("Avatar") alt="Avatar" />
-                        <span>@User.GetSpecificClaim("FullName")</span>
-                        <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i>
-                    </div>
-
-                    <!-- User Dropdown Menu -->
-                    <ul class="user-dropdown-menu" id="userMenu">
-                        <li><a href="#"><i class="fa-regular fa-user"></i> Profile</a></li>
-                        <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
-                        <li><a href="#"><i class="fa-solid fa-circle-info"></i> Help</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a></li>
-                    </ul>
-                </div>
+                @await Html.PartialAsync("_LoginPartial")
             </header>
 
             <!-- Render Body Dashboard -->
@@ -304,7 +245,7 @@
         </div>
     </div>
 
-    <!-- 1. jQuery phải luôn đặt đầu tiên vì các thư viện sau phụ thuộc vào nó -->
+    <!-- 1. jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- 2. Gentelella v4 JS Module -->
@@ -313,7 +254,7 @@
     <!-- Custom Script cho Dropdown Multi-level & User Dropdown -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // 1. Xử lý Sidebar Menu Multi-level (3 Levels)
+            // 1. Xử lý Sidebar Menu Multi-level
             const toggleLinks = document.querySelectorAll('.has-sub > a');
 
             toggleLinks.forEach(link => {
@@ -323,7 +264,6 @@
 
                     const parentLi = this.parentElement;
 
-                    // Đóng các menu đồng cấp ngoại trừ menu hiện tại
                     const siblings = parentLi.parentElement.children;
                     Array.from(siblings).forEach(sibling => {
                         if (sibling !== parentLi && sibling.classList.contains('has-sub')) {
@@ -345,9 +285,11 @@
                     userMenu.classList.toggle('show');
                 });
 
-                // Đóng dropdown khi click ra ngoài
-                document.addEventListener('click', function () {
-                    userMenu.classList.remove('show');
+                // Đóng dropdown khi click ra ngoài (Không đóng khi click bên trong menu)
+                document.addEventListener('click', function (e) {
+                    if (!userMenu.contains(e.target) && !userToggle.contains(e.target)) {
+                        userMenu.classList.remove('show');
+                    }
                 });
             }
         });
@@ -356,13 +298,13 @@
     <!-- 3. Thư viện Bootbox -->
     <script src="~/admin-side/lib/bootbox/bootbox.min.js"></script>
 
-    <!-- 4. Thư viện NotifyJS (Chỉ giữ 1 file minified) -->
+    <!-- 4. Thư viện NotifyJS -->
     <script src="~/admin-side/lib/notify/notify.min.js"></script>
 
     <!-- 5. Giao diện Metro cho NotifyJS -->
     <script src="~/admin-side/lib/notify/styles/metro/notify-metro.min.js"></script>
 
-    <!-- 6. File hàm tiện ích tùy chỉnh tbs.js (Sử dụng $.notify) -->
+    <!-- 6. File hàm tiện ích tbs.js -->
     <script src="~/app/shared/tbs.js"></script>
 
     <!-- 7. Render Script từ các View con -->

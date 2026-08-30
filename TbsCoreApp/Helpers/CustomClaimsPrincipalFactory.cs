@@ -21,13 +21,13 @@ namespace TbsCoreApp.Helpers
         public override async Task<ClaimsPrincipal> CreateAsync(AppUser user)
         {
             var principal = await base.CreateAsync(user);
-            var roles = await base.CreateAsync(user);
+            var roles = await _userManager.GetRolesAsync(user);
             ((ClaimsIdentity)principal.Identity).AddClaims(new[]
             {
                 new Claim("Email",user.Email),
                 new Claim("FullName",user.FullName),
                 new Claim("Avatar",user.Avatar??string.Empty),
-                new Claim("Role",string.Join(";",roles))
+                new Claim("Roles",string.Join(";",roles))
             });
             return principal;
         }

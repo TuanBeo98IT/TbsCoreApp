@@ -46,7 +46,7 @@ namespace TbsCoreApp.Data.EF
                 });
             }
 
-            // 2. Seed Users            
+            // 2. Seed Users
             if (!_userManager.Users.Any())
             {
                 await _userManager.CreateAsync(new AppUser()
@@ -68,42 +68,41 @@ namespace TbsCoreApp.Data.EF
             if (_context.Functions.Count() == 0)
             {
                 _context.Functions.AddRange(new List<Function>()
-        {
-            // 1. SYSTEM
-            new Function() { Id = "SYSTEM", Name = "System", ParentId = "", SortOrder = 1, Status = Status.Active, URL = "/", IconCss = "fa-desktop" },
-            new Function() { Id = "ROLE", Name = "Group", ParentId = "SYSTEM", SortOrder = 1, Status = Status.Active, URL = "/admin/role/index", IconCss = "fa-home" },
-            new Function() { Id = "FUNCTION", Name = "Function", ParentId = "SYSTEM", SortOrder = 2, Status = Status.Active, URL = "/admin/function/index", IconCss = "fa-home" },
-            new Function() { Id = "USER", Name = "User", ParentId = "SYSTEM", SortOrder = 3, Status = Status.Active, URL = "/admin/user/index", IconCss = "fa-home" },
-            new Function() { Id = "ACTIVITY", Name = "Log", ParentId = "SYSTEM", SortOrder = 4, Status = Status.Active, URL = "/admin/activity/index", IconCss = "fa-home" },
-            new Function() { Id = "ERROR", Name = "Error", ParentId = "SYSTEM", SortOrder = 5, Status = Status.Active, URL = "/admin/error/index", IconCss = "fa-home" },
-            new Function() { Id = "SETTING", Name = "Setting", ParentId = "SYSTEM", SortOrder = 6, Status = Status.Active, URL = "/admin/setting/index", IconCss = "fa-home" },
+                {
+                    // 1. SYSTEM
+                    new Function() { Id = "SYSTEM", Name = "System", ParentId = "", SortOrder = 1, Status = Status.Active, URL = "/", IconCss = "fa-solid fa-desktop" },
+                    new Function() { Id = "ROLE", Name = "Group", ParentId = "SYSTEM", SortOrder = 1, Status = Status.Active, URL = "/admin/role/index", IconCss = "fa-solid fa-users-gear" },
+                    new Function() { Id = "FUNCTION", Name = "Function", ParentId = "SYSTEM", SortOrder = 2, Status = Status.Active, URL = "/admin/function/index", IconCss = "fa-solid fa-list-check" },
+                    new Function() { Id = "USER", Name = "User", ParentId = "SYSTEM", SortOrder = 3, Status = Status.Active, URL = "/admin/user/index", IconCss = "fa-solid fa-user" },
+                    new Function() { Id = "ACTIVITY", Name = "Log", ParentId = "SYSTEM", SortOrder = 4, Status = Status.Active, URL = "/admin/activity/index", IconCss = "fa-solid fa-clock-rotate-left" },
+                    new Function() { Id = "ERROR", Name = "Error", ParentId = "SYSTEM", SortOrder = 5, Status = Status.Active, URL = "/admin/error/index", IconCss = "fa-solid fa-triangle-exclamation" },
+                    new Function() { Id = "SETTING", Name = "Setting", ParentId = "SYSTEM", SortOrder = 6, Status = Status.Active, URL = "/admin/setting/index", IconCss = "fa-solid fa-gear" },
 
-            // 2. PRODUCT
-            new Function() { Id = "PRODUCT", Name = "Product", ParentId = "", SortOrder = 2, Status = Status.Active, URL = "/", IconCss = "fa-chevron-down" },
-            new Function() { Id = "PRODUCT_CATEGORY", Name = "Category", ParentId = "PRODUCT", SortOrder = 1, Status = Status.Active, URL = "/admin/productcategory/index", IconCss = "fa-chevron-down" },
-            new Function() { Id = "PRODUCT_LIST", Name = "Product", ParentId = "PRODUCT", SortOrder = 2, Status = Status.Active, URL = "/admin/product/index", IconCss = "fa-chevron-down" },
-            new Function() { Id = "BILL", Name = "Bill", ParentId = "PRODUCT", SortOrder = 3, Status = Status.Active, URL = "/admin/bill/index", IconCss = "fa-chevron-down" },
+                    // 2. PRODUCT
+                    new Function() { Id = "PRODUCT", Name = "Product", ParentId = "", SortOrder = 2, Status = Status.Active, URL = "/", IconCss = "fa-solid fa-box" },
+                    new Function() { Id = "PRODUCT_CATEGORY", Name = "Category", ParentId = "PRODUCT", SortOrder = 1, Status = Status.Active, URL = "/admin/productcategory/index", IconCss = "fa-solid fa-layer-group" },
+                    new Function() { Id = "PRODUCT_LIST", Name = "Product", ParentId = "PRODUCT", SortOrder = 2, Status = Status.Active, URL = "/admin/product/index", IconCss = "fa-solid fa-boxes-stacked" },
+                    new Function() { Id = "BILL", Name = "Bill", ParentId = "PRODUCT", SortOrder = 3, Status = Status.Active, URL = "/admin/bill/index", IconCss = "fa-solid fa-file-invoice-dollar" },
 
-            // 3. CONTENT
-            new Function() { Id = "CONTENT", Name = "Content", ParentId = "", SortOrder = 3, Status = Status.Active, URL = "/", IconCss = "fa-table" },
-            new Function() { Id = "BLOG", Name = "Blog", ParentId = "CONTENT", SortOrder = 1, Status = Status.Active, URL = "/admin/blog/index", IconCss = "fa-table" },
+                    // 3. CONTENT
+                    new Function() { Id = "CONTENT", Name = "Content", ParentId = "", SortOrder = 3, Status = Status.Active, URL = "/", IconCss = "fa-solid fa-newspaper" },
+                    new Function() { Id = "BLOG", Name = "Blog", ParentId = "CONTENT", SortOrder = 1, Status = Status.Active, URL = "/admin/blog/index", IconCss = "fa-solid fa-blog" },
 
-            // 4. UTILITY
-            new Function() { Id = "UTILITY", Name = "Utility", ParentId = "", SortOrder = 4, Status = Status.Active, URL = "/", IconCss = "fa-clone" },
-            new Function() { Id = "FOOTER", Name = "Footer", ParentId = "UTILITY", SortOrder = 1, Status = Status.Active, URL = "/admin/footer/index", IconCss = "fa-clone" },
-            new Function() { Id = "FEEDBACK", Name = "Feedback", ParentId = "UTILITY", SortOrder = 2, Status = Status.Active, URL = "/admin/feedback/index", IconCss = "fa-clone" },
-            new Function() { Id = "ANNOUNCEMENT", Name = "Announcement", ParentId = "UTILITY", SortOrder = 3, Status = Status.Active, URL = "/admin/announcement/index", IconCss = "fa-clone" },
-            new Function() { Id = "CONTACT", Name = "Contact", ParentId = "UTILITY", SortOrder = 4, Status = Status.Active, URL = "/admin/contact/index", IconCss = "fa-clone" },
-            new Function() { Id = "SLIDE", Name = "Slide", ParentId = "UTILITY", SortOrder = 5, Status = Status.Active, URL = "/admin/slide/index", IconCss = "fa-clone" },
-            new Function() { Id = "ADVERTISMENT", Name = "Advertisement", ParentId = "UTILITY", SortOrder = 6, Status = Status.Active, URL = "/admin/advertisment/index", IconCss = "fa-clone" },
+                    // 4. UTILITY
+                    new Function() { Id = "UTILITY", Name = "Utility", ParentId = "", SortOrder = 4, Status = Status.Active, URL = "/", IconCss = "fa-solid fa-screwdriver-wrench" },
+                    new Function() { Id = "FOOTER", Name = "Footer", ParentId = "UTILITY", SortOrder = 1, Status = Status.Active, URL = "/admin/footer/index", IconCss = "fa-solid fa-shoe-prints" },
+                    new Function() { Id = "FEEDBACK", Name = "Feedback", ParentId = "UTILITY", SortOrder = 2, Status = Status.Active, URL = "/admin/feedback/index", IconCss = "fa-solid fa-comment-dots" },
+                    new Function() { Id = "ANNOUNCEMENT", Name = "Announcement", ParentId = "UTILITY", SortOrder = 3, Status = Status.Active, URL = "/admin/announcement/index", IconCss = "fa-solid fa-bullhorn" },
+                    new Function() { Id = "CONTACT", Name = "Contact", ParentId = "UTILITY", SortOrder = 4, Status = Status.Active, URL = "/admin/contact/index", IconCss = "fa-solid fa-address-book" },
+                    new Function() { Id = "SLIDE", Name = "Slide", ParentId = "UTILITY", SortOrder = 5, Status = Status.Active, URL = "/admin/slide/index", IconCss = "fa-solid fa-images" },
+                    new Function() { Id = "ADVERTISMENT", Name = "Advertisement", ParentId = "UTILITY", SortOrder = 6, Status = Status.Active, URL = "/admin/advertisment/index", IconCss = "fa-solid fa-rectangle-ad" },
 
-            // 5. REPORT
-            new Function() { Id = "REPORT", Name = "Report", ParentId = "", SortOrder = 5, Status = Status.Active, URL = "/", IconCss = "fa-bar-chart-o" },
-            new Function() { Id = "REVENUES", Name = "Revenue Report", ParentId = "REPORT", SortOrder = 1, Status = Status.Active, URL = "/admin/report/revenues", IconCss = "fa-bar-chart-o" },
-            new Function() { Id = "ACCESS", Name = "Access Report", ParentId = "REPORT", SortOrder = 2, Status = Status.Active, URL = "/admin/report/access", IconCss = "fa-bar-chart-o" },
-            new Function() { Id = "READER", Name = "Reader Report", ParentId = "REPORT", SortOrder = 3, Status = Status.Active, URL = "/admin/report/reader", IconCss = "fa-bar-chart-o" }
-        });
-
+                    // 5. REPORT
+                    new Function() { Id = "REPORT", Name = "Report", ParentId = "", SortOrder = 5, Status = Status.Active, URL = "/", IconCss = "fa-solid fa-chart-column" },
+                    new Function() { Id = "REVENUES", Name = "Revenue Report", ParentId = "REPORT", SortOrder = 1, Status = Status.Active, URL = "/admin/report/revenues", IconCss = "fa-solid fa-chart-line" },
+                    new Function() { Id = "ACCESS", Name = "Access Report", ParentId = "REPORT", SortOrder = 2, Status = Status.Active, URL = "/admin/report/access", IconCss = "fa-solid fa-users-viewfinder" },
+                    new Function() { Id = "READER", Name = "Reader Report", ParentId = "REPORT", SortOrder = 3, Status = Status.Active, URL = "/admin/report/reader", IconCss = "fa-solid fa-book-open-reader" }
+                });
             }
 
             // 1. Seed Footer data

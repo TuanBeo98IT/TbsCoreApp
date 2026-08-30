@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System;
+using TbsCoreApp.Application.AutoMapper;
 using TbsCoreApp.Application.Implementation;
 using TbsCoreApp.Application.Interfaces;
 using TbsCoreApp.Data.EF;
@@ -52,29 +53,33 @@ namespace TbsCoreApp
                 options.Lockout.MaxFailedAccessAttempts = 10;
 
                 //User setting
-                options.User.RequireUniqueEmail= true;
+                options.User.RequireUniqueEmail = true;
             });
 
-            services.AddAutoMapper(typeof(Startup));
+            
+            services.AddAutoMapper(typeof(DomainToViewModelMappingProfile).Assembly); /*services.AddAutoMapper(typeof(Startup));*/
             // Add application services
             //services.AddScoped<UserManager<AppUser>, UserManager<AppUser>>();
             //services.AddScoped<RoleManager<AppRole>, RoleManager<AppRole>>();
 
-            //services.AddSingleton(Mapper.Configuration);
+            //services.AddSingleton(AutoMapperConig.RegisterMappings());
             //services.AddScoped<IMapper>(sp => new Mapper(sp.GetRequiredService<AutoMapper.IConfigurationProvider>(), sp.GetService));
-
 
             //services.AddTransient<IEmailSender, EmailSender>();
             services.AddTransient<DbInitializer>();
 
             services.AddScoped<IUserClaimsPrincipalFactory<AppUser>, CustomClaimsPrincipalFactory>();
 
-            services.AddTransient<IProductCategoryRepository, ProductCategoryRepository>();
-            services.AddTransient<IProductCategoryService, ProductCategoryService>();
-
             services.AddControllersWithViews().AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
-            services.AddRazorPages();
 
+            //Repositories
+            services.AddTransient<IProductCategoryRepository, ProductCategoryRepository>();
+            services.AddTransient<IFunctionRepository, FunctionRepository>();
+            //Services
+            services.AddTransient<IProductCategoryService, ProductCategoryService>();
+            services.AddTransient<IFunctionService, FunctionService>();
+
+            services.AddRazorPages();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -113,7 +118,6 @@ namespace TbsCoreApp
                     pattern: "{controller=Home}/{action=Index}/{id?}");
                 endpoints.MapRazorPages();
             });
-           
         }
     }
 }

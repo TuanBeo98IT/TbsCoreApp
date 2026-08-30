@@ -1,4 +1,48 @@
 ﻿@using Microsoft.AspNetCore.Identity
+@using TbsCoreApp.Data.Entities
+@using TbsCoreApp.Extensions
+
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+<div class="user-menu">
+    <div class="user-dropdown" id="userDropdownToggle">
+        <img src="@User.GetSpecificClaim("Avatar")" alt="Avatar" onerror="this.src='https://i.pravatar.cc/100?img=12'" />
+        <span>@User.GetSpecificClaim("FullName")</span>
+        <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 4px;"></i>
+    </div>
+
+    <ul class="user-dropdown-menu" id="userMenu">
+        <li>
+            <a href="javascript:;">
+                <i class="fa-regular fa-user"></i> Profile
+            </a>
+        </li>
+        <li>
+            <a href="javascript:;">
+                <i class="fa-solid fa-gear"></i> Settings
+                <span class="badge bg-red pull-right" style="background-color: #d9534f; color: #fff; padding: 2px 6px; border-radius: 10px; font-size: 10px; margin-left: auto;">50%</span>
+            </a>
+        </li>
+        <li>
+            <a href="javascript:;">
+                <i class="fa-regular fa-circle-question"></i> Help
+            </a>
+        </li>
+        <li class="divider"></li>
+        <li>
+            <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm" style="margin: 0; padding: 0;">
+                @Html.AntiForgeryToken()
+                <a href="javascript:document.getElementById('logoutForm').submit();" style="display: flex; align-items: center; gap: 10px; padding: 10px 15px; color: #515356; text-decoration: none; font-size: 13px;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Log out
+                </a>
+            </form>
+        </li>
+    </ul>
+</div>
+
+
+@* @using Microsoft.AspNetCore.Identity
 
 @inject SignInManager<AppUser> SignInManager
 @inject UserManager<AppUser> UserManager
@@ -25,3 +69,4 @@ else
     </li>
 }
 </ul>
+ *@
