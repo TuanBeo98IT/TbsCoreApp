@@ -7,6 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] | Gentelella Alela!</title>
 
+    <script type="importmap">
+        {
+            "imports": {
+                "jquery": "https://jspm.dev/jquery",
+                "datatables.net": "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.mjs"
+            }
+        }
+    </script>
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <!-- Gentelella v4 Built CSS -->
@@ -204,6 +213,15 @@
             flex: 1;
         }
     </style>
+
+    <!-- 1. jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- 2. Mustache.js (Nạp bản UMD tại head để tránh lỗi 'Mustache is not defined') -->
+    <script type="module">
+        import Mustache from '/lib/mustache/mustache.min.js';
+        window.Mustache = Mustache;
+    </script>
 
     @await RenderSectionAsync("Styles", required: false)
 </head>

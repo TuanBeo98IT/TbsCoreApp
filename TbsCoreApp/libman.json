@@ -24,6 +24,11 @@
         "jquery.validate.min.js",
         "jquery.validate.js"
       ]
+    },
+    {
+      "provider": "cdnjs",
+      "library": "mustache.js@4.2.0",
+      "destination": "wwwroot/lib/mustache.js/"
     }
   ]
 }
