@@ -1,77 +1,77 @@
 ﻿@{
     ViewData["Title"] = "Product Management";
 }
-@section Scripts {
-    <script src="~/app/controllers/product/index.js"></script>
-    <script>
-        var product = new productController();
-        product.initialize();
-    </script>
-}
 
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tables | Gentelella 2026 v4</title>
-<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" src="~/lib/gentelella/src/main-v4.js"></script>
-</head>
-<body data-shell="admin" data-page="tables" data-breadcrumb="Home > Tables">
-
-<main class="main">
-        <div class="page-wrapper">
-            <div class="page-header">
-                <div class="page-header-row">
-                    <div>
-                        <div class="page-pretitle">Data</div>
-                        <h1 class="page-title">Product</h1>
-                    </div>
-                    <div class="page-actions">
-                        <button class="btn btn-outline">Export</button>
-                        <button class="btn btn-primary">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h8M8 4v8" /></svg>
-                            Add product
-                        </button>
-                    </div>
-                </div>
+<div class="page-wrapper">
+    <div class="page-header">
+        <div class="page-header-row">
+            <div>
+                <div class="page-pretitle">Data</div>
+                <h1 class="page-title">Product</h1>
             </div>
+            <div class="page-actions" style="display: flex; gap: 10px; align-items: center;">
+                <!-- Thanh tìm kiếm -->
+                <div class="input-group" style="display: flex;">
+                    <input type="text" id="txtKeyword" class="form-control" placeholder="Search for..." />
+                    <button id="btnSearch" class="btn btn-default" type="button">Search</button>
+                </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <div class="card-title">All product</div>
-                        <div class="card-subtitle">Sortable, searchable, paginated.</div>
+                <button class="btn btn-outline">Export</button>
+                <button class="btn btn-primary">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M4 8h8M8 4v8" /></svg>
+                    Add product
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">All product</div>
+                <div class="card-subtitle">Sortable, searchable, paginated.</div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th data-orderable="false" style="width: 10%;">Action</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Image</th>
+                        <th>Create Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl-content">
+                </tbody>
+            </table>
+
+            <!--Pagination-->
+            <div class="row" style="padding: 15px;">
+                <div class="col-sm-5">
+                    <div class="dataTables_info" id="datatable-checkbox_info" role="status" aria-live="polite">
+                        <select id="ddlShowPage">
+                            <option value="10" selected="selected">10</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                            <option value="50">50</option>
+                        </select>
+                        <span class="item-per-page">bản ghi/trang.</span>
+                        Tổng số bản ghi: <strong id="lblTotalRecords"></strong>
                     </div>
                 </div>
-                <div class="table-responsive">
-                    <table class="table" data-datatable data-page-length="10" data-selectable data-export="products">
-                        <thead>
-                            <tr>
-                                <th data-orderable="false" style="width: 10%;">Action</th>
-                                <th>Name</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Image</th>
-                                <th>Create Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbl-content">
-                        </tbody>
-                    </table>
+                <div class="col-sm-7">
+                    <div class="dataTables_paginate paging_simple_numbers" id="datatable-checkbox_paginate">
+                        <ul id="paginationUL"></ul>
+                    </div>
                 </div>
             </div>
         </div>
-</main>
-
-</body>
-</html>
+    </div>
+</div>
 
 <script id="table-template" type="x-tmpl-mustache">
     <tr>
@@ -87,3 +87,11 @@
         <td>{{{Status}}}</td>
     </tr>
 </script>
+
+@section Scripts {
+    <script src="~/app/controllers/product/index.js"></script>
+    <script>
+        var product = new productController();
+        product.initialize();
+    </script>
+}

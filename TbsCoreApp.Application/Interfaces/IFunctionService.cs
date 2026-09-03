@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TbsCoreApp.Application.ViewModels.System;
-using TbsCoreApp.Data.Entities;
+﻿using TbsCoreApp.Application.ViewModels.System;
 
 namespace TbsCoreApp.Application.Interfaces
 {

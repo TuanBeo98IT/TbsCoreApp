@@ -127,7 +127,6 @@
     transform: rotate(180deg);
 }
 
-
 /* =========================================================
    User Profile Dropdown Header
    ========================================================= */
@@ -176,3 +175,16 @@
         background-color: #E6E9ED;
         margin: 6px 0;
     }
+
+body.layout-fluid,
+.page,
+.page-wrapper {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+/* Đảm bảo bảng không tràn lề */
+.table-responsive {
+    width: 100% !important;
+    overflow-x: auto;
+}

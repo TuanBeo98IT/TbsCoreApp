@@ -29,6 +29,11 @@
       "provider": "cdnjs",
       "library": "mustache.js@4.2.0",
       "destination": "wwwroot/lib/mustache.js/"
+    },
+    {
+      "provider": "cdnjs",
+      "library": "twbs-pagination@1.4.2",
+      "destination": "wwwroot/lib/twbs-pagination/"
     }
   ]
 }
