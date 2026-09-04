@@ -9,18 +9,14 @@
                 <div class="page-pretitle">Data</div>
                 <h1 class="page-title">Product</h1>
             </div>
-            <div class="page-actions" style="display: flex; gap: 10px; align-items: center;">
-                <!-- Thanh tìm kiếm -->
-                <div class="input-group" style="display: flex;">
-                    <input type="text" id="txtKeyword" class="form-control" placeholder="Search for..." />
-                    <button id="btnSearch" class="btn btn-default" type="button">Search</button>
+            <div class="page-actions" style="display: flex; gap: 10px; align-items: stretch; justify-content: flex-end;">
+                <select id="ddlCategorySearch" class="form-control" style="width: 200px; height: 38px; line-height: 1.5; padding: 6px 12px; box-sizing: border-box;">
+                    <option value="">--Select category--</option>
+                </select>
+                <div class="input-group" style="display: flex; margin-bottom: 0; align-items: stretch;">
+                    <input type="text" id="txtKeyword" class="form-control" placeholder="Search for..." style="height: 38px; line-height: 1.5; padding: 6px 12px; border-top-right-radius: 0; border-bottom-right-radius: 0; box-sizing: border-box;" />
+                    <button id="btnSearch" class="btn btn-warning" type="button" style="height: 38px; line-height: 1.5; padding: 6px 16px; border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Search</button>
                 </div>
-
-                <button class="btn btn-outline">Export</button>
-                <button class="btn btn-primary">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M4 8h8M8 4v8" /></svg>
-                    Add product
-                </button>
             </div>
         </div>
     </div>

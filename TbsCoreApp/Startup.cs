@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +17,7 @@ using TbsCoreApp.Data.EF.Repositories;
 using TbsCoreApp.Data.Entities;
 using TbsCoreApp.Data.IRepositories;
 using TbsCoreApp.Helpers;
+using TbsCoreApp.Infrastructure.Interfaces;
 
 namespace TbsCoreApp
 {
@@ -56,7 +58,6 @@ namespace TbsCoreApp
                 options.User.RequireUniqueEmail = true;
             });
 
-            
             services.AddAutoMapper(typeof(DomainToViewModelMappingProfile).Assembly); /*services.AddAutoMapper(typeof(Startup));*/
             // Add application services
             //services.AddScoped<UserManager<AppUser>, UserManager<AppUser>>();
@@ -71,6 +72,9 @@ namespace TbsCoreApp
             services.AddScoped<IUserClaimsPrincipalFactory<AppUser>, CustomClaimsPrincipalFactory>();
 
             services.AddControllersWithViews().AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
+
+            services.AddTransient(typeof(IUnitOfWork), typeof(EFUnitOfWork));
+            services.AddTransient(typeof(IRepository<,>), typeof(EFRepository<,>));
 
             //Repositories
             services.AddTransient<IProductCategoryRepository, ProductCategoryRepository>();

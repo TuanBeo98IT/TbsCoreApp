@@ -1,5 +1,6 @@
 ﻿var productController = function () {
     this.initialize = function () {
+        loadCategories();
         loadData();
         registerEvents();
     }
@@ -10,6 +11,33 @@
             tbs.configs.pageIndex = 1;
             loadData(true);
         });
+        $('#btnSearch').on('click', function () {
+            loadData();
+        });
+        $('#txtKeyword').on('keypress', function (e) {
+            if (e.which === 13) {
+                loadData();
+            }
+        });
+    }
+
+    function loadCategories() {
+        $.ajax({
+            type: 'GET',
+            url: '/Admin/Product/GetAllCategories',
+            dataType: 'json',
+            success: function (response) {
+                var render = '<option value="">--Select category--</option>';
+                $.each(response, function (i, item) {
+                    render += '<option value="' + item.Id + '">' + item.Name + '</option>';
+                });
+                $('#ddlCategorySearch').html(render);
+            },
+            error: function (status) {
+                console.log(status);
+                tbs.notify('Cannot loading product category data', 'error');
+            }
+        });
     }
 
     function loadData(isPageChanged) {
@@ -19,7 +47,7 @@
         $.ajax({
             type: 'GET',
             data: {
-                categotyId: null,
+                categoryId: $('#ddlCategorySearch').val(),
                 keyword: $('#txtKeyword').val(),
                 page: tbs.configs.pageIndex,
                 pageSize: tbs.configs.pageSize
