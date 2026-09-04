@@ -23,7 +23,7 @@ namespace TbsCoreApp.Application.Interfaces
 
         ProductCategoryViewModel GetById(int id);
 
-        void UpdateParentId(int sourceId, int parentId, Dictionary<int, int> items);
+        void UpdateParentId(int sourceId, int targetId, Dictionary<int, int> items);
 
         void ReOrder(int sourceId, int targetId);
 

@@ -79,7 +79,15 @@ namespace TbsCoreApp.Application.Implementation
 
         public void ReOrder(int sourceId, int targetId)
         {
-            throw new NotImplementedException();
+            var source = _productCategoryRepository.FindById(sourceId);
+            var target = _productCategoryRepository.FindById(targetId);
+
+            int tempOrder = source.SortOrder;
+            source.SortOrder = target.SortOrder;
+            target.SortOrder = tempOrder;
+
+            _productCategoryRepository.Update(source);
+            _productCategoryRepository.Update(target);
         }
 
         public void Save()
@@ -92,9 +100,27 @@ namespace TbsCoreApp.Application.Implementation
             throw new NotImplementedException();
         }
 
-        public void UpdateParentId(int sourceId, int parentId, Dictionary<int, int> items)
+        public void UpdateParentId(int sourceId, int targetId, Dictionary<int, int> items)
         {
-            throw new NotImplementedException();
+            // Chặn kéo node vào chính nó hoặc targetId trỏ ngược lại sourceId
+            if (sourceId == targetId) return;
+
+            var sourceCategory = _productCategoryRepository.FindById(sourceId);
+            if (sourceCategory == null) return;
+
+            // Cập nhật ParentId mới
+            sourceCategory.ParentId = targetId == 0 ? (int?)null : targetId;
+            _productCategoryRepository.Update(sourceCategory);
+
+            // Cập nhật thứ tự SortOrder
+            var itemIds = items.Keys.ToList();
+            var siblings = _productCategoryRepository.FindAll(x => itemIds.Contains(x.Id));
+
+            foreach (var child in siblings)
+            {
+                child.SortOrder = items[child.Id];
+                _productCategoryRepository.Update(child);
+            }
         }
     }
 }
