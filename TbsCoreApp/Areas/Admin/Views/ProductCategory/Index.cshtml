@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+@section Styles {
+    <link href="~/lib/jquery-easyui/themes/bootstrap/easyui.css" rel="stylesheet" />
+    <link href="~/lib/jquery-easyui/themes/icon.css" rel="stylesheet" />
+}
+@section Scripts {
+    <script src="~/lib/jquery-easyui/jquery.easyui.min.js"></script>
+    <script src="~/app/controllers/product-category/index.js" asp-append-version="true"></script>
+    <script>
+        var productCategory = new productCategoryController();
+        productCategory.initialize();
+    </script>
+}
+<div class="page-wrapper">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-row">
+            <div>
+                <div class="page-pretitle">Data</div>
+                <h1 class="page-title">Product Category</h1>
+            </div>
+            <div class="page-actions" style="display: flex; gap: 10px; align-items: center; justify-content: flex-end;">
+                <button id="btnCreate" class="btn btn-success" type="button">Create</button>
+
+                <div class="input-group" style="display: flex; margin-bottom: 0; align-items: stretch;">
+                    <input type="text" id="txtKeyword" class="form-control" placeholder="Search for..." style="height: 38px; line-height: 1.5; padding: 6px 12px; border-top-right-radius: 0; border-bottom-right-radius: 0; box-sizing: border-box;" />
+                    <button id="btnSearch" class="btn btn-warning" type="button" style="height: 38px; line-height: 1.5; padding: 6px 16px; border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Panel chứa TreeView -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">List product categories</div>
+                <div class="card-subtitle">Hierarchical category tree structure</div>
+            </div>
+        </div>
+        <div class="card-body" style="padding: 15px;">            
+            <ul id="treeProductCategory"></ul>
+        </div>
+    </div>
+</div>
